@@ -38,7 +38,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#fafaf7",
+  themeColor: "#f2f3f0",
   width: "device-width",
   initialScale: 1,
 };
@@ -50,7 +50,7 @@ export default function SiteLayout({
 }) {
   return (
     <DocumentLayout>
-      <div className="flex min-h-dvh flex-col">
+      <div className="site-v2 flex min-h-dvh flex-col">
         <a
           href={pageCopy.text_001}
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-paper"
