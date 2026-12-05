@@ -18,7 +18,7 @@ export function SectionHeading({
   return (
     <div className={cn("max-w-3xl", className)}>
       {kicker && (
-        <p className={cn("mb-4 text-sm font-medium", tone === "dark" ? "text-link-night" : "text-link")}>{kicker}</p>
+        <p className={cn("section-kicker mb-4 text-sm font-medium", tone === "dark" ? "text-link-night" : "text-link")}>{kicker}</p>
       )}
       <Tag className={cn(Tag === "h1" ? "t-h1" : "t-h2", tone === "dark" ? "text-on-night" : "text-ink")}>{title}</Tag>
       {intro && (

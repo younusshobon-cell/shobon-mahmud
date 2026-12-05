@@ -15,7 +15,7 @@ export function IndustriesGrid() {
           intro={pageCopy.text_003}
         />
       </div>
-      <div className="mt-12 grid gap-px overflow-hidden rounded-[var(--radius-panel)] border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+      <div data-home-industries className="mt-12 grid gap-px overflow-hidden rounded-[var(--radius-panel)] border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
         {industries.map((i) => <IndustryCard key={i.slug} industry={i} />)}
       </div>
     </Section>

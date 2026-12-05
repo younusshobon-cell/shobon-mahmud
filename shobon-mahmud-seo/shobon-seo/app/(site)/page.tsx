@@ -8,7 +8,10 @@ import { buildMetadata } from "@/lib/seo";
 import growthCopy from "@/content/copy-components-content-ContextCta.json";
 import { GrowthGuide } from "@/components/content/GrowthGuide";
 import { GrowthPrompt } from "@/components/content/GrowthPrompt";
-import { Hero } from "@/components/sections/Hero";
+import { Inter_Tight } from "next/font/google";
+import { HomeHero } from "@/components/sections/HomeHero";
+import { SearchMarquee } from "@/components/sections/SearchMarquee";
+import "./home-v2.css";
 import { TrustStrip } from "@/components/sections/TrustStrip";
 import { Capabilities } from "@/components/sections/Capabilities";
 import { HowIWork } from "@/components/sections/HowIWork";
@@ -29,11 +32,16 @@ export const metadata: Metadata = buildMetadata({
   absoluteTitle: true,
 });
 
+const interTight = Inter_Tight({ subsets: ["latin"], display: "swap", weight: ["400", "500", "600", "700"] });
+const homeFontCss = `:root:has(.home-v2){--font-sans:${interTight.style.fontFamily},ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}`;
+
 export default function HomePage() {
   return (
-    <>
+    <div className="home-v2">
+      <style dangerouslySetInnerHTML={{ __html: homeFontCss }} />
       <PageSchema path={"/"} />
-      <Hero />
+      <HomeHero />
+      <SearchMarquee />
       <TrustStrip />
       <Section labelledBy="partnership-heading">
         <div className="max-w-3xl">
@@ -104,6 +112,6 @@ export default function HomePage() {
         <FAQ faqs={homeFaqs} title={pageCopy.text_010} />
       </Section>
       <div className="home-final-cta"><FinalCta /></div>
-    </>
+    </div>
   );
 }

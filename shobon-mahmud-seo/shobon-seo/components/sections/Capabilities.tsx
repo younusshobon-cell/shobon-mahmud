@@ -28,7 +28,7 @@ export function Capabilities() {
             {pageCopy.text_019}<Arrow />
           </Link>
         </div>
-        <ul className="border-t border-line">
+        <ul data-home-capabilities className="border-t border-line">
           {homepageServices.map((c) => (
             <li data-motion-step key={c.slug} className="border-b border-line">
               <Link href={`/services/${c.slug}`} className="group grid gap-2 py-6 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)_auto] sm:items-baseline sm:gap-8">
@@ -42,6 +42,7 @@ export function Capabilities() {
       </div>
       <div className="mt-14">
         <Link
+          data-cap-banner
           href={pageCopy.text_020}
           className="group relative block overflow-hidden rounded-[var(--radius-panel)] border border-line-strong bg-[linear-gradient(115deg,#e8ecfd_0%,#f7f8fb_55%,#e9f1ec_100%)] px-7 py-8 shadow-[0_22px_55px_-35px_rgba(15,26,43,0.46)] transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-1 hover:border-link hover:shadow-[0_28px_65px_-32px_rgba(15,26,43,0.38)] sm:px-10 sm:py-10"
         >
