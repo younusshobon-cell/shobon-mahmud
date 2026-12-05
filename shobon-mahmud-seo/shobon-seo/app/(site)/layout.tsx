@@ -6,6 +6,7 @@ import pageCopy from "@/content/copy-app-layout.json";
 import type { Metadata, Viewport } from "next";
 import { siteConfig } from "@/lib/site";
 import { Navbar } from "@/components/layout/Navbar";
+import { services } from "@/lib/content/services";
 import { Footer } from "@/components/layout/Footer";
 import { Analytics } from "@/components/layout/Analytics";
 import { ScrollJourney } from "@/components/motion/ScrollJourney";
@@ -57,7 +58,7 @@ export default function SiteLayout({
           {pageCopy.text_002}
         </a>
         <MotionProvider>
-          <Navbar />
+          <Navbar serviceLinks={services.map(service => ({ href: `/services/${service.slug}`, label: service.name, description: service.summary }))} />
           <main id="main" tabIndex={-1} className="min-w-0 flex-1">
             {children}
           <FloatingWhatsApp /></main>

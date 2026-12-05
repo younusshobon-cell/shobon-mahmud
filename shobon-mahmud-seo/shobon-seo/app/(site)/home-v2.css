@@ -258,3 +258,8 @@
 .home-v2 :is(.conversion-context, .context-cta) { background: #fff; border-color: var(--color-line); color: var(--color-ink); }
 .home-v2 .conversion-context a { background: var(--color-ink); color: #fff; }
 .home-v2 .conversion-context a:hover { background: #2a2c27; }
+
+/* Navbar dropdowns (Services, Resources) */
+:root:has(.home-v2) header.sticky nav details > ul,
+:root:has(.home-v2) header.sticky .nav-services-menu > div { background: #fff; box-shadow: var(--hv2-shadow); }
+:root:has(.home-v2) header.sticky nav details a:hover span.font-medium { color: var(--hv2-accent); }

@@ -11,7 +11,9 @@ import { mainNav } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { Logo } from "./Logo";
 
-export function Navbar({ locale = "en" }: { locale?: "en" | "ar" | "bn" } = {}) {
+export type NavMenuLink = { href: string; label: string; description?: string };
+
+export function Navbar({ locale = "en", serviceLinks }: { locale?: "en" | "ar" | "bn"; serviceLinks?: NavMenuLink[] } = {}) {
   const native = locale !== "en";
   const navLabels: Record<string, string> = locale === "ar" ? { Work: "أعمالي", Services: "الخدمات", Industries: "القطاعات", Locations: "المناطق", Blog: "المقالات", About: "عنّي" } : locale === "bn" ? { Work: "কাজ", Services: "সেবা", Industries: "ইন্ডাস্ট্রি", Locations: "লোকেশন", Blog: "ব্লগ", About: "আমার সম্পর্কে" } : {};
   const labels = locale === "ar" ? { contact: "تواصل معي", nav: "التنقل الرئيسي", close: "إغلاق القائمة", open: "فتح القائمة", menu: "قائمة الموقع" } : { contact: "যোগাযোগ করুন", nav: "প্রধান নেভিগেশন", close: "মেনু বন্ধ করুন", open: "মেনু খুলুন", menu: "সাইট মেনু" };
@@ -20,15 +22,17 @@ export function Navbar({ locale = "en" }: { locale?: "en" | "ar" | "bn" } = {}) 
   const [open, setOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
-  const resourcesRef = useRef<HTMLDetailsElement>(null);
+  const navRef = useRef<HTMLElement>(null);
+  const menus = () => Array.from(navRef.current?.querySelectorAll<HTMLDetailsElement>("details[data-nav-menu]") ?? []);
+  const closeMenus = (except?: HTMLDetailsElement) => menus().forEach(menu => { if (menu !== except) menu.removeAttribute("open"); });
   useEffect(() => {
-    const close = (event: PointerEvent) => { if (!resourcesRef.current?.contains(event.target as Node)) resourcesRef.current?.removeAttribute("open"); };
-    const escape = (event: KeyboardEvent) => { if (event.key === "Escape" && resourcesRef.current?.open) { resourcesRef.current.removeAttribute("open"); resourcesRef.current.querySelector("summary")?.focus(); } };
+    const close = (event: PointerEvent) => menus().forEach(menu => { if (!menu.contains(event.target as Node)) menu.removeAttribute("open"); });
+    const escape = (event: KeyboardEvent) => { if (event.key !== "Escape") return; const openMenu = menus().find(menu => menu.open); if (openMenu) { openMenu.removeAttribute("open"); openMenu.querySelector("summary")?.focus(); } };
     document.addEventListener("pointerdown", close);
     document.addEventListener("keydown", escape);
     return () => { document.removeEventListener("pointerdown", close); document.removeEventListener("keydown", escape); };
   }, []);
-  useEffect(() => { resourcesRef.current?.removeAttribute("open"); }, [pathname]);
+  useEffect(() => { closeMenus(); }, [pathname]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -94,18 +98,31 @@ export function Navbar({ locale = "en" }: { locale?: "en" | "ar" | "bn" } = {}) 
       <div className="mx-auto flex h-16 w-full max-w-[1240px] items-center justify-between px-5 sm:px-8 lg:h-[4.5rem] lg:px-10">
         <Logo className="max-[380px]:[&>span]:hidden" />
 
-        <nav aria-label={native ? labels.nav : pageCopy.text_001} className="hidden lg:block">
+        <nav ref={navRef} aria-label={native ? labels.nav : pageCopy.text_001} className="hidden lg:block">
           <ul className="flex items-center gap-1">
             {mainNav.map((item) => (
               <li key={item.href}>
-                {item.href === "/resources" ? <details ref={resourcesRef} className="group relative" onPointerEnter={(event) => { if (event.pointerType === "mouse") event.currentTarget.open = true; }} onPointerLeave={(event) => { if (event.pointerType === "mouse" && !event.currentTarget.contains(document.activeElement)) event.currentTarget.open = false; }} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node)) event.currentTarget.removeAttribute("open"); }}>
-                  <summary className={cn("flex min-h-11 cursor-pointer list-none items-center gap-1.5 rounded-full px-3.5 py-2 text-[0.9375rem] [&::-webkit-details-marker]:hidden", resourceLinks.some(link => isActive(link.href)) || isActive("/resources") ? "text-ink" : "text-muted hover:text-ink")}>
-                    Resources <ChevronDown aria-hidden className="size-4 transition-transform group-open:rotate-180" />
+                {item.href === "/resources" || (item.href === "/services" && serviceLinks?.length) ? (() => {
+                  const isServices = item.href === "/services";
+                  const links = isServices ? serviceLinks! : resourceLinks;
+                  const label = isServices ? (navLabels[item.label] ?? item.label) : "Resources";
+                  const active = links.some(link => isActive(link.href)) || isActive(item.href);
+                  return <details data-nav-menu={isServices ? "services" : "resources"} className="group relative" onToggle={(event) => { if (event.currentTarget.open) closeMenus(event.currentTarget); }} onPointerEnter={(event) => { if (event.pointerType === "mouse" && !event.currentTarget.open) { event.currentTarget.dataset.hoverOpen = "1"; event.currentTarget.open = true; } }} onPointerLeave={(event) => { delete event.currentTarget.dataset.hoverOpen; if (event.pointerType === "mouse" && !event.currentTarget.contains(document.activeElement)) event.currentTarget.open = false; }} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node)) event.currentTarget.removeAttribute("open"); }}>
+                  <summary onClick={(event) => { const menu = event.currentTarget.parentElement as HTMLDetailsElement; if (menu.dataset.hoverOpen) { event.preventDefault(); delete menu.dataset.hoverOpen; } }} className={cn("flex min-h-11 cursor-pointer list-none items-center gap-1.5 rounded-full px-3.5 py-2 text-[0.9375rem] [&::-webkit-details-marker]:hidden", active ? "text-ink" : "text-muted hover:text-ink")}>
+                    {label} <ChevronDown aria-hidden className="size-4 transition-transform group-open:rotate-180" />
                   </summary>
-                  <ul className="absolute start-0 top-full z-50 w-72 rounded-2xl border border-line bg-paper p-2 shadow-xl">
-                    {resourceLinks.map(link => <li key={link.href}><Link href={link.href} aria-current={isActive(link.href) ? "page" : undefined} onClick={() => resourcesRef.current?.removeAttribute("open")} className="block rounded-xl px-4 py-3 hover:bg-paper-2 focus-visible:bg-paper-2"><span className="block font-medium text-ink">{link.label}</span><span className="mt-1 block text-sm leading-relaxed text-muted">{link.description}</span></Link></li>)}
-                  </ul>
-                </details> : <Link
+                  {isServices ? <div className="nav-services-menu absolute start-1/2 top-full z-50 w-[min(640px,calc(100vw-3rem))] -translate-x-1/2 pt-2">
+                    <div className="rounded-2xl border border-line bg-paper p-2 shadow-xl">
+                      <ul className="grid gap-1 sm:grid-cols-2">
+                        {links.map(link => <li key={link.href}><Link href={link.href} aria-current={isActive(link.href) ? "page" : undefined} onClick={() => closeMenus()} className="block h-full rounded-xl px-4 py-3 hover:bg-paper-2 focus-visible:bg-paper-2"><span className="block font-medium text-ink">{link.label}</span>{link.description && <span className="mt-1 line-clamp-2 text-sm leading-relaxed text-muted">{link.description}</span>}</Link></li>)}
+                      </ul>
+                      <Link href={item.href} onClick={() => closeMenus()} className="mt-1 flex items-center justify-between rounded-xl border-t border-line px-4 py-3 text-sm font-medium text-ink hover:bg-paper-2">All services <span aria-hidden>→</span></Link>
+                    </div>
+                  </div> : <ul className="absolute start-0 top-full z-50 w-72 rounded-2xl border border-line bg-paper p-2 shadow-xl">
+                    {links.map(link => <li key={link.href}><Link href={link.href} aria-current={isActive(link.href) ? "page" : undefined} onClick={() => closeMenus()} className="block rounded-xl px-4 py-3 hover:bg-paper-2 focus-visible:bg-paper-2"><span className="block font-medium text-ink">{link.label}</span><span className="mt-1 block text-sm leading-relaxed text-muted">{link.description}</span></Link></li>)}
+                  </ul>}
+                </details>;
+                })() : <Link
                   href={item.href}
                   aria-current={isActive(item.href) ? "page" : undefined}
                   className={cn(
@@ -170,7 +187,7 @@ export function Navbar({ locale = "en" }: { locale?: "en" | "ar" | "bn" } = {}) 
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 0.03 * i, duration: 0.25 }}
                   >
-                    {item.href === "/resources" ? <div className="py-4"><p className="text-2xl font-medium tracking-tight text-ink">Resources</p><ul className="mt-2 grid gap-1">{resourceLinks.map(link => <li key={link.href}><Link href={link.href} onClick={() => setOpen(false)} aria-current={isActive(link.href) ? "page" : undefined} className={cn("flex min-h-12 items-center rounded-xl px-4 text-lg hover:bg-paper-2", isActive(link.href) ? "text-link" : "text-muted")}>{link.label}</Link></li>)}</ul></div> : <Link
+                    {item.href === "/services" && serviceLinks?.length ? <div className="py-4"><Link href={item.href} onClick={() => setOpen(false)} aria-current={isActive(item.href) ? "page" : undefined} className={cn("flex items-center justify-between text-2xl font-medium tracking-tight", isActive(item.href) ? "text-link" : "text-ink")}>{navLabels[item.label] ?? item.label}</Link><ul className="mt-2 grid gap-1">{serviceLinks.map(link => <li key={link.href}><Link href={link.href} onClick={() => setOpen(false)} aria-current={isActive(link.href) ? "page" : undefined} className={cn("flex min-h-12 items-center rounded-xl px-4 text-lg hover:bg-paper-2", isActive(link.href) ? "text-link" : "text-muted")}>{link.label}</Link></li>)}</ul></div> : item.href === "/resources" ? <div className="py-4"><p className="text-2xl font-medium tracking-tight text-ink">Resources</p><ul className="mt-2 grid gap-1">{resourceLinks.map(link => <li key={link.href}><Link href={link.href} onClick={() => setOpen(false)} aria-current={isActive(link.href) ? "page" : undefined} className={cn("flex min-h-12 items-center rounded-xl px-4 text-lg hover:bg-paper-2", isActive(link.href) ? "text-link" : "text-muted")}>{link.label}</Link></li>)}</ul></div> : <Link
                       href={item.href}
                       onClick={() => setOpen(false)}
                       aria-current={isActive(item.href) ? "page" : undefined}
