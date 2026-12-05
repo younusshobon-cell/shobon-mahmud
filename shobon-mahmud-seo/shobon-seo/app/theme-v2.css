@@ -363,3 +363,16 @@
 
 /* Rotated process wheel can poke 2px past the viewport; clip keeps sticky header working */
 .site-v2 { overflow-x: clip; }
+
+/* ---------- Spacing between letters and words ----------
+   Inter Tight is a narrow face; the old negative tracking made letters touch.
+   One looser scale for the whole site, overriding component CSS and
+   Tailwind tracking-* utilities. Uppercase labels keep their wide tracking. */
+:root:has(.site-v2) body { letter-spacing: 0.004em; word-spacing: 0.04em; }
+.site-v2 :is(h1, .t-h1):not(.uppercase, [class*="tracking-w"]) { letter-spacing: -0.022em !important; word-spacing: 0.07em; }
+.site-v2 :is(h2, .t-h2):not(.uppercase, [class*="tracking-w"]) { letter-spacing: -0.016em !important; word-spacing: 0.06em; }
+.site-v2 :is(h3, h4, .t-h3):not(.uppercase, [class*="tracking-w"]) { letter-spacing: -0.008em !important; word-spacing: 0.04em; }
+.site-v2 .hv2-marquee-row li,
+.site-v2 .experience-plan h2,
+.site-v2 .footer-invitation h2 { letter-spacing: -0.01em !important; }
+:root:has(.site-v2) .footer-wordmark { letter-spacing: -0.03em; }
