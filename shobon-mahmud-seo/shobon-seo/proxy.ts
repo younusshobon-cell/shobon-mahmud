@@ -1,7 +1,21 @@
 import { NextRequest, NextResponse } from "next/server";
 import { chooseLocationLanguage, localizedConfig, locationPath, type Locale } from "@/lib/i18n/routing";
 
+/**
+ * Permanent redirects for paths that only differ from a live route by case.
+ * next.config redirects match case-insensitively, so a rule written there for
+ * /services/Holistic-SEO also matches /services/holistic-seo and loops.
+ * The lookup below compares the pathname exactly.
+ */
+const legacyPaths = new Map([["/services/Holistic-SEO", "/services/holistic-seo"]]);
+
 export function proxy(request: NextRequest) {
+  const legacyDestination = legacyPaths.get(request.nextUrl.pathname);
+  if (legacyDestination) {
+    const url = request.nextUrl.clone();
+    url.pathname = legacyDestination;
+    return NextResponse.redirect(url, 308);
+  }
   const match = request.nextUrl.pathname.match(/^\/(?:(ar|bn)\/)?locations\/seo-consultant-(dubai|saudi-arabia|oman|dhaka)\/?$/);
   if (!match) return NextResponse.next();
   const [, currentLocale, slug] = match;
@@ -38,4 +52,5 @@ export function proxy(request: NextRequest) {
 export const config = { matcher: [
   "/locations/seo-consultant-dubai", "/locations/seo-consultant-saudi-arabia", "/locations/seo-consultant-oman", "/locations/seo-consultant-dhaka",
   "/ar/locations/:slug", "/bn/locations/:slug",
+  "/services/:slug",
 ] };
