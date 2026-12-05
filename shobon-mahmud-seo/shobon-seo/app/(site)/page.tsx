@@ -10,7 +10,7 @@ import { GrowthGuide } from "@/components/content/GrowthGuide";
 import { GrowthPrompt } from "@/components/content/GrowthPrompt";
 import { HomeHero } from "@/components/sections/HomeHero";
 import { SearchMarquee } from "@/components/sections/SearchMarquee";
-import { TrustStrip } from "@/components/sections/TrustStrip";
+import { ProofBand } from "@/components/sections/ProofBand";
 import { Capabilities } from "@/components/sections/Capabilities";
 import { HowIWork } from "@/components/sections/HowIWork";
 import { NinetyDayPlan } from "@/components/sections/NinetyDayPlan";
@@ -36,7 +36,7 @@ export default function HomePage() {
       <PageSchema path={"/"} />
       <HomeHero />
       <SearchMarquee />
-      <TrustStrip />
+      <ProofBand />
       <Section labelledBy="partnership-heading">
         <div className="max-w-3xl">
           <p className="mb-5 text-sm font-medium text-link">{pageCopy.partner_kicker}</p>
@@ -54,6 +54,7 @@ export default function HomePage() {
         </div>
       </Section>
       <Capabilities />
+      <FeaturedWork />
       <Section id="about" labelledBy="home-about-heading">
         <div className="grid items-center gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
           <div className="relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden rounded-[28px] bg-paper-2">
@@ -98,7 +99,6 @@ export default function HomePage() {
       <NinetyDayPlan />
       <IndustriesGrid />
       <GrowthGuide />
-      <FeaturedWork />
       <GrowthSystem />
       <GrowthPrompt tone="dark" title={growthCopy.text_021} body={growthCopy.text_022} action={growthCopy.text_023} />
       <HomeDepth />

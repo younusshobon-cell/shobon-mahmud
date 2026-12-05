@@ -5,6 +5,7 @@ import { photos } from "@/lib/images";
 import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
 import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
+import { proofStudies, shortClient } from "@/components/sections/ProofBand";
 
 /**
  * Home hero, v2 layout: status pill, large headline with a highlighted line,
@@ -14,6 +15,7 @@ import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
 export function HomeHero() {
   const [lead, ...rest] = pageCopy.text_002.split(/(?<=\.)\s+/);
   const accent = rest.join(" ");
+  const clients = proofStudies.map((study) => shortClient(study.client));
   return (
     <section className="hv2-hero" aria-labelledby="growth-hero-title">
       <Container>
@@ -30,11 +32,14 @@ export function HomeHero() {
               <WhatsAppLink />
             </div>
             <p className="hv2-hero-note">{pageCopy.text_008} <a className="underline underline-offset-4" href="/case-studies">Explore client work</a>.</p>
-            <ul className="hv2-chips" aria-label="Disciplines">
-              <li>SEO &amp; discovery</li>
-              <li>Content &amp; trust</li>
-              <li>Conversion &amp; growth</li>
-            </ul>
+            {clients.length > 0 && (
+              <a className="hv2-clients" href="/case-studies">
+                <span className="hv2-clients-faces" aria-hidden="true">
+                  {clients.map((name) => <i key={name}>{name.slice(0, 1)}</i>)}
+                </span>
+                <span><strong>Recent client work</strong>{clients.join(" · ")}</span>
+              </a>
+            )}
           </div>
 
           <div className="hv2-hero-art">
