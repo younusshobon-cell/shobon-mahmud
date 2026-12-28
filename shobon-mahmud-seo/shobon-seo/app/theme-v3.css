@@ -99,14 +99,20 @@
   box-shadow: var(--v3-panel-shadow);
 }
 
-/* Dark sections keep their weight, as an ink-violet panel */
-.site-v2 main section.on-night:has(> .mx-auto.max-w-\[1240px\]) > .mx-auto.max-w-\[1240px\] {
+/* Dark sections keep their weight, as an ink-violet panel.
+   `.text-white` catches blocks that set light text on their own
+   background (the free-tools hero), which would otherwise turn into a
+   white panel with white type on it. */
+.site-v2 main section:is(.on-night, .text-white):has(> .mx-auto.max-w-\[1240px\]) > .mx-auto.max-w-\[1240px\] {
   border-color: rgba(255, 255, 255, 0.08);
   background:
     radial-gradient(ellipse 70% 90% at 100% 0%, rgba(109, 91, 240, 0.4), transparent 58%),
     var(--color-night);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
+}
+.site-v2 main section.text-white:has(> .mx-auto.max-w-\[1240px\]) > .mx-auto.max-w-\[1240px\] {
+  padding-block: clamp(40px, 4.4vw, 68px);
 }
 
 /* Hero sits on a panel too, with the graph paper replaced by a wash */
