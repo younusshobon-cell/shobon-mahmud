@@ -1,0 +1,349 @@
+/* ------------------------------------------------------------------
+   Site v3 theme — "soft panel" portfolio look.
+
+   Reference: a modern designer-portfolio layout where the page is a
+   pale lavender canvas with an iridescent wash, and every section sits
+   on its own large rounded glass panel. Accent moves from flat blue to
+   indigo-violet; cards get pastel icon tiles, bigger radii and softer
+   shadows.
+
+   Like theme-v2.css this file is unlayered on purpose, so it wins over
+   Tailwind utilities, and every rule hangs off `.site-v2` (the page
+   wrapper) or `:root:has(.site-v2)`. It changes presentation only —
+   no copy, no markup, no routes.
+   ------------------------------------------------------------------ */
+
+/* ================= Tokens ================= */
+:root:has(.site-v2) {
+  --color-paper: #f4f3fb;
+  --color-paper-2: #eceaf7;
+  --color-ink: #14121d;
+  --color-ink-2: #3b3850;
+  --color-muted: #6a6782;
+  --color-line: #e4e1f2;
+  --color-line-strong: #cbc7e2;
+  --color-link: #5b45e0;
+  --color-link-hover: #4a36c4;
+  --color-link-soft: #eceaff;
+  --color-night: #15131f;
+  --color-night-2: #201d2e;
+  --color-night-line: #322e45;
+  --color-on-night: #f4f3fb;
+  --color-on-night-muted: #a9a5bf;
+  --color-link-night: #b0a4ff;
+
+  --hv2-accent: #6d5bf0;
+  --hv2-accent-hover: #5a47d9;
+  --hv2-accent-soft: #ece9ff;
+  --hv2-mark: #ddd6ff;
+  --hv2-card: #ffffff;
+  --hv2-shadow: 0 28px 64px -34px rgba(40, 30, 92, 0.34);
+
+  /* v3 additions */
+  --v3-panel: rgba(255, 255, 255, 0.72);
+  --v3-panel-line: rgba(255, 255, 255, 0.92);
+  --v3-panel-shadow: 0 1px 2px rgba(31, 24, 66, 0.04), 0 26px 64px -38px rgba(40, 30, 92, 0.38);
+  --v3-radius-panel: 34px;
+  --v3-radius-card: 22px;
+  --v3-tile-1: #ffe6d6;
+  --v3-tile-2: #e7e1ff;
+  --v3-tile-3: #d8f2e7;
+  --v3-tile-4: #dbe9ff;
+  --v3-tile-5: #ffe1ef;
+
+  background: var(--color-paper);
+}
+
+/* ================= Canvas: iridescent wash ================= */
+.site-v2 { position: relative; isolation: isolate; background: var(--color-paper); }
+.site-v2::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60rem 42rem at 82% -6%, rgba(167, 150, 255, 0.34), transparent 62%),
+    radial-gradient(46rem 36rem at 4% 10%, rgba(255, 190, 221, 0.28), transparent 60%),
+    radial-gradient(52rem 40rem at 96% 58%, rgba(152, 196, 255, 0.26), transparent 62%),
+    radial-gradient(44rem 34rem at 12% 88%, rgba(186, 171, 255, 0.24), transparent 64%),
+    var(--color-paper);
+}
+@media (max-width: 640px) {
+  .site-v2::before { background-attachment: scroll; }
+}
+
+/* ================= Section panels =================
+   Every Section-based block (a <section> whose first child is the
+   1240px Container) becomes a rounded glass panel, stacked with a gap.
+   Blocks that already own a full-bleed treatment are left alone. */
+.site-v2 main section:has(> .mx-auto.max-w-\[1240px\]):not(
+  .hv2-marquee, .proof-band, .conversion-section, .experience-hero,
+  .svc-landing, .local-landing, .case-hero, .growth-prompt
+) {
+  padding-block: 0 !important;
+  margin-block: 14px;
+  background: transparent !important;
+  border: 0;
+}
+.site-v2 main section:has(> .mx-auto.max-w-\[1240px\]):not(
+  .hv2-marquee, .proof-band, .conversion-section, .experience-hero,
+  .svc-landing, .local-landing, .case-hero, .growth-prompt
+) > .mx-auto.max-w-\[1240px\] {
+  padding-block: clamp(40px, 4.4vw, 68px);
+  border: 1px solid var(--v3-panel-line);
+  border-radius: var(--v3-radius-panel);
+  background: var(--v3-panel);
+  backdrop-filter: blur(16px) saturate(1.3);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+  box-shadow: var(--v3-panel-shadow);
+}
+
+/* Dark sections keep their weight, as an ink-violet panel */
+.site-v2 main section.on-night:has(> .mx-auto.max-w-\[1240px\]) > .mx-auto.max-w-\[1240px\] {
+  border-color: rgba(255, 255, 255, 0.08);
+  background:
+    radial-gradient(ellipse 70% 90% at 100% 0%, rgba(109, 91, 240, 0.4), transparent 58%),
+    var(--color-night);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* Hero sits on a panel too, with the graph paper replaced by a wash */
+.site-v2 .hv2-hero { padding: 18px 0 20px; margin-top: 10px; }
+.site-v2 .hv2-hero::before { display: none; }
+.site-v2 .hv2-hero > .mx-auto.max-w-\[1240px\] {
+  padding-block: clamp(36px, 3.6vw, 56px);
+  border: 1px solid var(--v3-panel-line);
+  border-radius: var(--v3-radius-panel);
+  background:
+    radial-gradient(ellipse 58% 80% at 88% 22%, rgba(177, 160, 255, 0.3), transparent 66%),
+    radial-gradient(ellipse 50% 60% at 6% 92%, rgba(255, 199, 226, 0.26), transparent 68%),
+    rgba(255, 255, 255, 0.76);
+  backdrop-filter: blur(16px) saturate(1.3);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+  box-shadow: var(--v3-panel-shadow);
+}
+.site-v2 .hv2-portrait { border-radius: 26px; border-color: var(--v3-panel-line); }
+.site-v2 .hv2-float { border-radius: 18px; }
+.site-v2 .hv2-float--framework { border-color: var(--v3-panel-line); background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); }
+.site-v2 .hv2-float--role { background: var(--color-ink); box-shadow: 0 20px 44px -22px rgba(40, 30, 92, 0.65); }
+.site-v2 .hv2-pill { background: rgba(255, 255, 255, 0.86); border-color: var(--v3-panel-line); }
+.site-v2 .hv2-clients { background: rgba(255, 255, 255, 0.86); border-color: var(--v3-panel-line); border-radius: 999px; }
+
+/* Proof band and marquee read as part of the hero stack */
+.site-v2 .proof-band > .mx-auto.max-w-\[1240px\],
+.site-v2 .hv2-marquee { background: transparent; }
+.site-v2 .proof-head { border-top-color: var(--color-line-strong); }
+.site-v2 .proof-card { border-radius: var(--v3-radius-card); border-color: var(--v3-panel-line); background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(10px); }
+.site-v2 .proof-card:hover { border-color: var(--hv2-accent); box-shadow: var(--hv2-shadow); }
+.site-v2 .proof-grid li:first-child .proof-card {
+  background: radial-gradient(ellipse at 100% 0, rgba(109, 91, 240, 0.45), transparent 60%), var(--color-ink);
+  border-color: var(--color-ink);
+}
+.site-v2 .proof-grid li:first-child .proof-client { color: #b0a4ff; }
+.site-v2 .proof-promises li::before { border-color: var(--hv2-accent); }
+
+/* ================= Navbar: floating pill ================= */
+:root:has(.site-v2) header.sticky {
+  background: transparent !important;
+  border-color: transparent !important;
+  backdrop-filter: none;
+  padding-top: 12px;
+}
+:root:has(.site-v2) header.sticky > .mx-auto {
+  padding-inline: 14px 14px;
+  border: 1px solid var(--v3-panel-line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow: 0 1px 2px rgba(31, 24, 66, 0.04), 0 18px 40px -28px rgba(40, 30, 92, 0.4);
+}
+@media (min-width: 640px) { :root:has(.site-v2) header.sticky > .mx-auto { padding-inline: 20px 20px; } }
+:root:has(.site-v2) header.sticky nav a[aria-current="page"] { background: var(--hv2-accent-soft); color: var(--color-ink); }
+:root:has(.site-v2) header.sticky nav details > ul,
+:root:has(.site-v2) header.sticky .nav-services-menu > div {
+  border-radius: 24px;
+  border: 1px solid var(--v3-panel-line);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(18px);
+  box-shadow: var(--hv2-shadow);
+}
+
+/* ================= Section kickers =================
+   The reference uses a plain tracked label with no leading rule. */
+.site-v2 :is(.section-kicker, p.font-medium.text-link:is(.mb-4, .mb-5), .growth-prompt p.mb-4.font-medium) {
+  color: var(--hv2-accent);
+  letter-spacing: 0.16em;
+}
+.site-v2 :is(.section-kicker, p.font-medium.text-link:is(.mb-4, .mb-5), .growth-prompt p.mb-4.font-medium)::before {
+  display: none;
+}
+.site-v2 .on-night :is(.section-kicker, p.font-medium:is(.mb-4, .mb-5)) { color: #b0a4ff; }
+
+/* ================= Cards ================= */
+.site-v2 article.rounded-\[22px\],
+.site-v2 [data-motion-step].rounded-\[var\(--radius-panel\)\],
+.site-v2 .interactive-card.bg-paper,
+.site-v2 ul.grid > li.border-t.pt-5,
+.site-v2 [data-home-capabilities] > li,
+.site-v2 [data-home-industries] > a {
+  border-radius: var(--v3-radius-card);
+  border-color: var(--color-line);
+  background: rgba(255, 255, 255, 0.78);
+}
+.site-v2 article.rounded-\[22px\]:hover,
+.site-v2 [data-home-capabilities] > li:hover,
+.site-v2 [data-home-industries] > a:hover {
+  border-color: var(--hv2-accent);
+  box-shadow: var(--hv2-shadow);
+}
+
+/* Pastel tiles on the numbered / tagged chips, cycling through the set */
+.site-v2 [data-home-capabilities] > li > a > h3::before,
+.site-v2 ul.grid > li.border-t.pt-5 h3 > span.text-link,
+.site-v2 article.rounded-\[22px\] > span.font-mono {
+  border-radius: 11px;
+  padding: 6px 11px;
+  font-weight: 600;
+  color: var(--color-ink);
+  background: var(--v3-tile-2);
+}
+.site-v2 :is([data-home-capabilities] > li, ul.grid > li.border-t.pt-5, article.rounded-\[22px\]):nth-child(4n + 1) :is(h3::before, span.text-link, > span.font-mono) { background: var(--v3-tile-1); }
+.site-v2 :is([data-home-capabilities] > li, ul.grid > li.border-t.pt-5, article.rounded-\[22px\]):nth-child(4n + 2) :is(h3::before, span.text-link, > span.font-mono) { background: var(--v3-tile-2); }
+.site-v2 :is([data-home-capabilities] > li, ul.grid > li.border-t.pt-5, article.rounded-\[22px\]):nth-child(4n + 3) :is(h3::before, span.text-link, > span.font-mono) { background: var(--v3-tile-3); }
+.site-v2 :is([data-home-capabilities] > li, ul.grid > li.border-t.pt-5, article.rounded-\[22px\]):nth-child(4n + 4) :is(h3::before, span.text-link, > span.font-mono) { background: var(--v3-tile-4); }
+
+.site-v2 [data-cap-banner] {
+  background: radial-gradient(ellipse at 92% 0%, rgba(109, 91, 240, 0.5), transparent 55%), var(--color-ink);
+  border-color: var(--color-ink);
+}
+.site-v2 [data-cap-banner] span.text-link { color: #b0a4ff; }
+
+/* Cards inside dark panels */
+.site-v2 .on-night :is(ul.grid > li.border-t.pt-5, article.rounded-\[22px\], [data-motion-step].rounded-\[var\(--radius-panel\)\], .interactive-card.bg-paper) {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+.site-v2 .on-night :is(ul.grid > li.border-t.pt-5 h3 > span.text-link, article.rounded-\[22px\] > span.font-mono) {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #d6d2ea;
+}
+
+/* ================= Buttons ================= */
+.site-v2 .site-button.bg-ink { background: var(--color-ink); border-radius: 999px; }
+.site-v2 .site-button.bg-ink:hover { background: #2a2740; }
+.site-v2 .on-night .site-button.bg-paper { background: var(--hv2-accent); }
+.site-v2 .on-night .site-button.bg-paper:hover { background: var(--hv2-accent-hover); }
+:root:has(.site-v2) a[href^="https://wa.me"].rounded-full { background: var(--hv2-accent); }
+:root:has(.site-v2) a[href^="https://wa.me"].rounded-full:hover { background: var(--hv2-accent-hover); }
+
+/* ================= Dark panels, CTAs, footer ================= */
+.site-v2 .growth-prompt.on-night,
+.site-v2 .conversion-panel,
+.site-v2 .svc-mid,
+.site-v2 .local-dark-cta,
+.site-v2 .case-hero {
+  background: radial-gradient(ellipse at 100% 0, rgba(109, 91, 240, 0.42), transparent 56%), var(--color-ink);
+}
+.site-v2 .growth-prompt.on-night { border-color: var(--color-ink); border-radius: 30px; }
+.site-v2 .growth-prompt-glow { background: radial-gradient(circle, rgba(109, 91, 240, 0.42), transparent 68%); }
+.site-v2 .conversion-section { background: transparent; }
+.site-v2 .conversion-panel { border-radius: var(--v3-radius-panel); }
+.site-v2 :is(.conversion-kicker, .conversion-card li span, .local-dark-cta .local-eyebrow, .case-hero h1 > span) { color: #b0a4ff; }
+.site-v2 .case-hero-eyebrow > span { background: #b0a4ff; }
+.site-v2 .case-hero-button { background: var(--hv2-accent); }
+.site-v2 .case-hero-button:hover { background: var(--hv2-accent-hover); }
+.site-v2 .case-hero-result { background: var(--hv2-mark); }
+
+:root:has(.site-v2) .site-footer {
+  background: radial-gradient(ellipse 60% 90% at 90% 0%, rgba(109, 91, 240, 0.34), transparent 58%), var(--color-ink);
+}
+:root:has(.site-v2) .footer-invitation p { color: #b0a4ff; }
+:root:has(.site-v2) .footer-contact { background: var(--hv2-accent); }
+:root:has(.site-v2) .footer-contact:hover { background: var(--hv2-accent-hover); }
+:root:has(.site-v2) .site-footer a:focus-visible { outline-color: #b0a4ff; }
+
+/* ================= Inner pages ================= */
+.site-v2 :is(.experience-hero, .svc-landing, .local-landing) {
+  --exp: #e4ddff !important;
+  --exp-dark: #14121d !important;
+  background: transparent !important;
+}
+.site-v2 .experience-hero > .mx-auto.max-w-\[1240px\],
+.site-v2 .local-hero > .mx-auto.max-w-\[1240px\] {
+  padding-block: clamp(36px, 3.6vw, 60px);
+  border: 1px solid var(--v3-panel-line);
+  border-radius: var(--v3-radius-panel);
+  background:
+    radial-gradient(ellipse 58% 80% at 88% 18%, rgba(177, 160, 255, 0.3), transparent 66%),
+    rgba(255, 255, 255, 0.76);
+  backdrop-filter: blur(16px) saturate(1.3);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+  box-shadow: var(--v3-panel-shadow);
+}
+.site-v2 .experience-hero { padding-block: 18px; margin-top: 10px; }
+.site-v2 .experience-eyebrow { background: rgba(255, 255, 255, 0.86); border-color: var(--v3-panel-line); }
+.site-v2 .experience-eyebrow > span { background: var(--hv2-accent); box-shadow: 0 0 0 4px var(--hv2-accent-soft); }
+.site-v2 .experience-orbit { background: var(--hv2-accent-soft); }
+.site-v2 .experience-plan { border-color: var(--v3-panel-line); border-radius: 26px; box-shadow: var(--v3-panel-shadow); }
+.site-v2 .experience-dot { background: var(--hv2-accent); }
+.site-v2 .experience-primary { background: var(--color-ink); }
+.site-v2 .experience-primary:hover { background: #2a2740; }
+.site-v2 .local-hero { background: transparent; }
+.site-v2 .local-hero h1 > span,
+.site-v2 .hv2-mark {
+  background: linear-gradient(transparent 62%, var(--hv2-mark) 62%, var(--hv2-mark) 92%, transparent 92%);
+}
+.site-v2 .local-tint { background: transparent; }
+.site-v2 :is(.local-card, .svc-visual, .local-markets a) { border-color: var(--color-line); border-radius: var(--v3-radius-card); background: rgba(255, 255, 255, 0.78); }
+.site-v2 .local-search-art { background: var(--hv2-accent-soft); }
+.site-v2 :is(.local-search-row > svg, .local-check, .local-portrait-caption svg) { color: var(--hv2-accent); }
+.site-v2 .local-number { border-left-color: var(--hv2-accent); }
+.site-v2 .local-portrait-tag { background: var(--color-ink); }
+.site-v2 .svc-example { background: rgba(255, 255, 255, 0.78); }
+
+/* Trust metrics strip */
+.site-v2 section[aria-labelledby="trust-heading"] .grid {
+  border-radius: var(--v3-radius-card);
+  border-color: var(--v3-panel-line);
+  background: rgba(255, 255, 255, 0.8);
+}
+
+/* FAQ + details */
+.site-v2 details > summary { border-radius: 14px; }
+.site-v2 ::selection { background: var(--hv2-mark); color: var(--color-ink); }
+
+/* Growth guide + misc accents inherited from v2 that were blue */
+.site-v2 [data-growth-guide] .goal-choice[aria-pressed="true"] { border-color: var(--hv2-accent); background: var(--hv2-accent-soft); }
+.site-v2 [data-growth-guide] .goal-choice[aria-pressed="true"] svg { color: var(--hv2-accent); }
+.site-v2 span.size-1\.5.bg-link { background: var(--hv2-accent); }
+.site-v2 [class*="text-[#14604b]"] { color: var(--hv2-accent); }
+.site-v2 .toolkit-run { background: var(--hv2-accent) !important; }
+.site-v2 .toolkit-run:hover { background: var(--hv2-accent-hover) !important; }
+.site-v2 .toolkit-help { background: var(--hv2-accent-soft); border-color: #cfc7ff; }
+.site-v2 .toolkit-heading > span { background: var(--hv2-accent-soft); border-color: #cfc7ff; }
+.site-v2 :not(a)[class*="text-[#d3edb0]"] { color: #b0a4ff; }
+
+/* Inline next-step strips */
+.site-v2 :is(.conversion-context, .context-cta) {
+  border-radius: var(--v3-radius-card);
+  border-color: var(--color-line);
+  background: rgba(255, 255, 255, 0.82);
+}
+.site-v2 .conversion-context a { background: var(--color-ink); }
+.site-v2 .conversion-context a:hover { background: #2a2740; }
+
+/* Panels get a little more air on small screens */
+@media (max-width: 640px) {
+  :root:has(.site-v2) { --v3-radius-panel: 26px; --v3-radius-card: 18px; }
+  .site-v2 main section:has(> .mx-auto.max-w-\[1240px\]) { margin-block: 10px; }
+}
+
+/* Reduced transparency preference: solid panels */
+@media (prefers-reduced-transparency: reduce) {
+  :root:has(.site-v2) { --v3-panel: #ffffff; }
+  .site-v2 main section > .mx-auto.max-w-\[1240px\],
+  :root:has(.site-v2) header.sticky > .mx-auto { backdrop-filter: none; -webkit-backdrop-filter: none; }
+}

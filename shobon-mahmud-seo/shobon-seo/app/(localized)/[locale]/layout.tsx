@@ -11,7 +11,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { personSchema } from "@/lib/schema";
 import { siteConfig } from "@/lib/site";
 export const metadata: Metadata = { metadataBase: new URL(siteConfig.url), title: { default: siteConfig.name, template: `%s — ${siteConfig.name}` }, verification: process.env.NEXT_PUBLIC_GSC_VERIFICATION ? { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION } : undefined };
-export const viewport: Viewport = { themeColor: "#f2f3f0", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#f4f3fb", width: "device-width", initialScale: 1 };
 export default async function LocalizedLayout({ children, params }: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   if (locale !== "ar" && locale !== "bn") notFound();
